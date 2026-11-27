@@ -1,356 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GuideSetup — Car Setup Troubleshooter</title>
-  <style>
-    :root {
-      --bg: #0d1117;
-      --card: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --warn: #d29922;
-      --good: #3fb950;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 24px 16px 60px;
-    }
-    .container { max-width: 820px; margin: 0 auto; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
-    .back-link {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 6px;
-    }
-    .back-link:hover { color: var(--text); border-color: var(--accent); }
-    .controls {
-      display: grid;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    input[type="search"] {
-      width: 100%;
-      padding: 10px 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-    input[type="search"]:focus { outline: none; border-color: var(--accent); }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .tab {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 500;
-    }
-    .tab.active, .tab:hover {
-      background: #1f2937;
-      color: var(--text);
-      border-color: var(--accent);
-    }
-    .grid { display: grid; gap: 16px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-    }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .symptom { font-size: 1.1rem; font-weight: 600; }
-    .phase {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      background: rgba(88, 166, 255, 0.12);
-      padding: 3px 8px;
-      border-radius: 4px;
-    }
-    .fix-list { list-style: none; display: grid; gap: 10px; }
-    .fix-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 12px;
-    }
-    .fix-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .priority {
-      font-size: 0.72rem;
-      color: var(--good);
-      border: 1px solid rgba(63, 185, 80, 0.4);
-      padding: 1px 6px;
-      border-radius: 4px;
-    }
-    .fix-why { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
-    .fix-warn { font-size: 0.82rem; color: var(--warn); margin-top: 4px; }
-    .check-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-    .tracker {
-      margin-top: 28px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-    }
-    .tracker-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    button.btn {
-      background: var(--accent);
-      color: #0d1117;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    button.btn.secondary {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-    #notesList { font-size: 0.88rem; color: var(--muted); padding-left: 18px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GuideSetup — Car Setup Troubleshooter</title>
+<meta name="description" content="Find setup fixes for understeer, oversteer and more.">
+<link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>GuideSetup</h1>
-      <a class="back-link" href="../">← Projects</a>
-    </header>
+<div class="wrap">
+  <header class="top">
+    <h1>GuideSetup</h1>
+    <a class="back" href="../index.html">← Projects</a>
+  </header>
+  <p class="tip">Change one thing at a time, in small steps, and retest. Values are general starting points; scale them to your car and sim.</p>
+  <label for="q" class="meta" style="display:block">Search symptoms or settings</label>
+  <input type="search" id="q" placeholder="e.g. understeer, ARB, camber, braking" autocomplete="off">
+  <div class="tabs" id="tabs" role="group" aria-label="Filter by phase"></div>
+  <div class="meta" id="count" aria-live="polite"></div>
+  <div class="grid" id="cards"></div>
 
-    <div class="controls">
-      <input type="search" id="search" placeholder="Search symptom or setting (e.g., understeer, ARB, camber, braking)..." />
-      <div class="tabs" id="phaseTabs">
-        <button class="tab active" data-phase="All">All Phases</button>
-        <button class="tab" data-phase="Corner Entry">Corner Entry</button>
-        <button class="tab" data-phase="Mid-Corner">Mid-Corner</button>
-        <button class="tab" data-phase="Corner Exit">Corner Exit</button>
-        <button class="tab" data-phase="Braking & Kerbs">Braking & Kerbs</button>
+  <section class="tracker" aria-label="Tested changes">
+    <div class="thead">
+      <strong>Tested changes <span id="n"></span></strong>
+      <div class="btns">
+        <button class="btn sec" id="clear">Clear</button>
+        <button class="btn" id="copy">Copy notes</button>
       </div>
     </div>
+    <ul id="notes"></ul>
+  </section>
+</div>
+<script>
+const DATA=[
+{s:"Understeer on corner entry (won't turn in)",p:"Corner Entry",f:[
+["Move brake bias rearward (-1% to -2%)","Quick fix","Shifts braking load back so the nose rotates into the apex.","Watch for rear lockups under heavy braking."],
+["Soften front anti-roll bar","Easy","More front lateral grip and bite on initial turn-in.","Steering can feel slower in quick chicanes."],
+["Add front toe-out (0.10° to 0.20°)","Alignment","Sharpens initial turn-in response.","Increases front tyre wear and straight-line sensitivity."],
+["Lower differential coast lock / preload","Diff","Lets rear wheels rotate more freely off-throttle.","Too low can cause entry snap-oversteer."]]},
+{s:"Oversteer on corner entry (loose rear under braking)",p:"Corner Entry",f:[
+["Move brake bias forward (+1% to +2%)","Quick fix","Stabilises the rear axle and stops it locking first.","Too much causes front lockups and entry understeer."],
+["Increase differential coast lock / preload","Diff","Ties the rear wheels together off-throttle to resist rotation.","Too high can bring on entry understeer."],
+["Stiffen front springs or bump damper","Suspension","Slows forward pitch under braking so the rear stays planted.","Harsher front over bumps."]]},
+{s:"Mid-corner understeer (pushing wide at apex)",p:"Mid-Corner",f:[
+["Soften front ARB or stiffen rear ARB","Easy","Shifts lateral load transfer rearward, freeing front grip.","Too stiff at the rear can cause sudden oversteer."],
+["Increase front negative camber","Alignment","Maximises front contact patch when loaded.","Check tyre temps (inner vs outer) to avoid overheating the inside edge."],
+["Add front wing/splitter or raise rear ride height","Aero","More front downforce or rake for fast corners.","More rake can make the rear nervous in fast sweepers."]]},
+{s:"Mid-corner oversteer (rear slides at apex)",p:"Mid-Corner",f:[
+["Soften rear ARB or stiffen front ARB","Easy","More mechanical rear grip through sustained cornering.","May cause mild push on entry."],
+["Increase rear wing / downforce","Aero","Plants the rear in medium and high-speed corners.","Reduces top speed on long straights."],
+["Increase rear negative camber","Alignment","Improves rear lateral grip on the loaded outside tyre.","Too much hurts braking and traction."]]},
+{s:"Power-on oversteer (wheelspin / snap on exit)",p:"Corner Exit",f:[
+["Soften rear springs or rear ARB","Easy","Lets the rear squat and put power down smoothly.","Slows transition response."],
+["Lower differential power lock","Diff","Stops both rear tyres breaking traction at once.","Too low can cause inside wheelspin in hairpins."],
+["Lower rear tyre pressures slightly (0.3 to 0.5 psi)","Quick fix","Widens the rear contact patch for traction.","Keep hot pressures in the tyre's optimal window."]]},
+{s:"Power-on understeer (car pushes wide on throttle)",p:"Corner Exit",f:[
+["Stiffen rear ARB or soften front rebound","Suspension","Keeps weight on the front tyres as you get on the throttle.","Watch for snap traction loss on bumpy exits."],
+["Increase differential power lock","Diff","Helps drive the car forward and rotate under throttle.","Can trigger power oversteer if you're aggressive with the pedal."],
+["Lower rear ride height slightly","Geometry","Reduces exit squat that unloads the front wheels.","Affects overall aero rake balance."]]},
+{s:"Unstable over kerbs and bumps",p:"Braking & Kerbs",f:[
+["Soften fast bump and fast rebound dampers","Dampers","Wheels absorb sharp kerb hits without launching the chassis.","Too soft can let the floor bottom out."],
+["Raise ride height (+2 to +5 mm)","Quick fix","Extra travel; avoids splitter and floor strikes.","Slightly less downforce."],
+["Soften springs and ARBs","Suspension","Better compliance over rough surfaces.","More body roll."]]}
+,
+{s:"Brake lockups (front tyres locking)",p:"Braking & Kerbs",f:[
+["Move brake bias rearward (-1% to -2%)","Quick fix","Takes load off the fronts so they stop locking first.","Too far back and the rear gets unstable."],
+["Reduce total brake pressure / force","Brakes","Gives you more margin before the tyre exceeds its grip limit.","Longer braking distances if reduced too far."],
+["Raise front tyre pressure slightly","Tyres","Stiffens the sidewall and can improve braking response.","Too high shrinks the contact patch."]]},
+{s:"Rear unstable on lift-off (snap oversteer)",p:"Corner Entry",f:[
+["Increase differential coast lock","Diff","Keeps the rear axle settled when you come off the throttle.","Can cause entry understeer."],
+["Add rear toe-in (0.10° to 0.20°)","Alignment","Adds rear stability, especially in fast corners.","Slightly less rotation and more tyre wear."],
+["Stiffen front ARB","Easy","Moves roll balance forward to calm the rear.","Can reduce front grip mid-corner."]]},
+{s:"Understeer in slow corners / hairpins",p:"Mid-Corner",f:[
+["Soften front springs","Suspension","More mechanical grip at low speed where aero does little.","More pitch under braking."],
+["Add front toe-out","Alignment","Helps the car rotate in tight corners.","Less stable on straights."],
+["Lower diff preload","Diff","Allows the inside wheel to rotate more freely.","Inside rear wheelspin on exit."]]},
+{s:"Inside rear wheelspin on exit",p:"Corner Exit",f:[
+["Increase diff preload or power lock slightly","Diff","Sends more drive to the outside wheel with grip.","Too much causes power understeer."],
+["Soften rear rebound","Dampers","Helps the rear keep the inside tyre planted.","Rear can feel loose over crests."],
+["Increase rear tyre pressure slightly","Tyres","Reduces rear wear and heat in low-grip situations.","Lower mechanical grip."]]},
+{s:"Understeer in high-speed corners",p:"Mid-Corner",f:[
+["Add front aero (wing, splitter, or flap)","Aero","More front downforce at speed.","Rear gets lighter, and drag goes up."],
+["Lower front ride height","Aero/Geo","Increases front downforce and lowers the centre of gravity.","Risk of bottoming out on bumps."],
+["Add front negative camber","Alignment","Better contact patch at high load.","Check inner tyre temperatures."]]},
+{s:"Oversteer in high-speed corners",p:"Mid-Corner",f:[
+["Add rear downforce","Aero","Plants the rear axle at speed.","More drag and less top speed."],
+["Lower rake (raise front or lower rear)","Aero/Geo","Reduces how sensitive the rear is to aero loss.","Less overall downforce."],
+["Stiffen front springs or ARB","Suspension","Moves grip balance toward the rear.","Reduces front grip."]]},
+{s:"Car bottoms out or scrapes",p:"Braking & Kerbs",f:[
+["Raise ride height (+2 to +5 mm)","Quick fix","Gives clearance for the floor and splitter.","Loses some downforce."],
+["Stiffen springs or bump stops","Suspension","Reduces travel under load and braking.","Harsher ride."],
+["Raise rear ride height only if the scrape is at the rear","Geometry","Targets the actual contact point.","Changes rake and balance."]]},
+{s:"Front tyres overheating",p:"Tyres & Temps",f:[
+["Lower front tyre pressure","Tyres","Reduces heat from sidewall flex when pressure is too high.","Too low causes squirm and more heat."],
+["Reduce front negative camber","Alignment","Spreads load across the tread if the inside edge is hot.","Less peak cornering grip."],
+["Fix understeer causes (see above)","Balance","Sliding fronts overheat quickly.","Treat the cause, not just the pressure."]]},
+{s:"Rear tyres overheating or wearing fast",p:"Tyres & Temps",f:[
+["Lower rear tyre pressure","Tyres","Cuts heat build-up from over-inflation.","Too low reduces response."],
+["Reduce diff power lock","Diff","Less wheelspin means less heat.","More inside wheelspin if too low."],
+["Reduce rear toe-in or camber","Alignment","Cuts scrub that heats the tread.","Slightly less stability."]]},
+{s:"Tyre temps uneven across the tread",p:"Tyres & Temps",f:[
+["Inner hotter than outer: reduce negative camber","Alignment","Too much camber overloads the inside edge.","Don't overcorrect."],
+["Outer hotter than inner: add negative camber","Alignment","Brings the contact patch flatter in corners.","More wear in a straight line."],
+["Middle hotter than edges: lower pressure","Tyres","Over-inflation bulges the centre of the tread.","Check temps again after a few laps."]]},
+{s:"Car feels twitchy or nervous on straights",p:"Tyres & Temps",f:[
+["Reduce front toe-out","Alignment","Toe-out makes the car darty at speed.","Slightly slower turn-in."],
+["Add rear toe-in","Alignment","Improves straight-line stability.","More drag and wear."],
+["Check aero balance and ride height","Aero","Wrong rake can shift balance with speed.","Change one thing at a time."]]},
+{s:"Brakes fading or overheating",p:"Braking & Kerbs",f:[
+["Open brake ducts","Brakes","More cooling airflow to discs and pads.","Slightly more drag."],
+["Reduce brake pressure or bias on the hot axle","Brakes","Spreads the heat load across all four wheels.","May change handling under braking."],
+["Brake earlier and smoother","Technique","Lower peak load means less heat.","Costs lap time if overdone."]]}
+];
+const PHASES=["All",...new Set(DATA.map(d=>d.p))];
+const KEY="guidesetup.checked.v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let phase="All",checked=new Set();
+try{checked=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...checked]))}catch(e){}};
+const fid=(i,j)=>i+"-"+j;
+const label=(i,j)=>DATA[i].s+" → "+DATA[i].f[j][0];
 
-    <div class="grid" id="cards"></div>
-
-    <div class="tracker">
-      <div class="tracker-head">
-        <strong>Tested Changes Checklist</strong>
-        <div style="display:flex; gap:8px;">
-          <button class="btn secondary" id="clearBtn">Clear</button>
-          <button class="btn" id="copyBtn">Copy Notes</button>
-        </div>
-      </div>
-      <ul id="notesList"><li>Tick any adjustment above to track what you changed.</li></ul>
-    </div>
-  </div>
-
-  <script>
-    const DATA = [
-      {
-        symptom: "Understeer on Corner Entry (Won't turn in)",
-        phase: "Corner Entry",
-        fixes: [
-          { action: "Move Brake Bias rearward (-1% to -2%)", priority: "Quick Fix", why: "Shifts braking weight slightly back and helps the nose rotate into the apex.", warn: "Watch out for rear lockups under heavy braking." },
-          { action: "Soften Front Anti-Roll Bar (ARB)", priority: "Easy", why: "Allows more front lateral grip and bite during initial turn-in.", warn: "Can make steering feel slightly slower in rapid chicanes." },
-          { action: "Add Front Toe-Out (-0.10° to -0.20°)", priority: "Alignment", why: "Sharpens initial turn-in response immediately.", warn: "Increases front tire wear and straight-line sensitivity." },
-          { action: "Lower Differential Coast / Preload", priority: "Diff", why: "Lets the inside and outside wheels rotate more freely off-throttle.", warn: "Too low can cause entry snap-oversteer." }
-        ]
-      },
-      {
-        symptom: "Oversteer on Corner Entry (Loose rear under braking)",
-        phase: "Corner Entry",
-        fixes: [
-          { action: "Move Brake Bias forward (+1% to +2%)", priority: "Quick Fix", why: "Stabilizes the rear axle and prevents rear wheels from locking first.", warn: "Too much forward bias causes front lockups and entry understeer." },
-          { action: "Increase Differential Coast Lock / Preload", priority: "Diff", why: "Ties the rear wheels together off-throttle to resist rotation.", warn: "Can introduce entry understeer if set too high." },
-          { action: "Stiffen Front Springs or Bump Damper", priority: "Suspension", why: "Slows down forward pitch under braking so the rear stays planted.", warn: "Makes the front ride harsher over bumps." }
-        ]
-      },
-      {
-        symptom: "Mid-Corner Understeer (Pushing wide at apex)",
-        phase: "Mid-Corner",
-        fixes: [
-          { action: "Soften Front ARB or Stiffen Rear ARB", priority: "Easy", why: "Shifts lateral load transfer toward the rear, freeing up front grip.", warn: "Stiffening rear ARB too much can cause sudden mid-corner oversteer." },
-          { action: "Increase Front Negative Camber", priority: "Alignment", why: "Maximizes the front tire contact patch when loaded in a turn.", warn: "Check tire temps (inner vs outer) so you don't overheat the inside edge." },
-          { action: "Increase Front Wing / Splitter or Raise Rear Ride Height", priority: "Aero", why: "Adds front downforce / rake for high-speed corners.", warn: "Higher rake can make the rear nervous in fast sweepers." }
-        ]
-      },
-      {
-        symptom: "Mid-Corner Oversteer (Rear slides at apex)",
-        phase: "Mid-Corner",
-        fixes: [
-          { action: "Soften Rear ARB or Stiffen Front ARB", priority: "Easy", why: "Gives the rear tires more mechanical grip through sustained cornering.", warn: "May cause mild push on entry." },
-          { action: "Increase Rear Wing / Downforce", priority: "Aero", why: "Plants the rear axle in medium- and high-speed corners.", warn: "Reduces top speed on long straights." },
-          { action: "Increase Rear Negative Camber", priority: "Alignment", why: "Improves rear lateral grip while leaning on the outside tire.", warn: "Too much negative camber hurts straight-line braking and traction." }
-        ]
-      },
-      {
-        symptom: "Power-On Oversteer (Wheelspin / snap on exit)",
-        phase: "Corner Exit",
-        fixes: [
-          { action: "Soften Rear Springs or Rear ARB", priority: "Easy", why: "Allows the rear to squat and put power down smoothly.", warn: "Slows down transition response." },
-          { action: "Lower Differential Power Lock", priority: "Diff", why: "Prevents both rear tires from breaking traction simultaneously.", warn: "Too low can cause inside wheelspin on tight hairpins." },
-          { action: "Lower Rear Tire Pressures slightly (-0.3 to -0.5 psi)", priority: "Quick Fix", why: "Widens the rear contact patch for better longitudinal traction.", warn: "Keep hot pressures inside the tire's optimal window." }
-        ]
-      },
-      {
-        symptom: "Power-On Understeer (Car pushes wide on throttle)",
-        phase: "Corner Exit",
-        fixes: [
-          { action: "Stiffen Rear ARB or Soften Front Rebound", priority: "Suspension", why: "Keeps weight on the front tires as you get back on the throttle.", warn: "Watch for snap traction loss on bumpy exits." },
-          { action: "Increase Differential Power Lock", priority: "Diff", why: "Helps drive the car forward and rotate under throttle.", warn: "Can trigger power oversteer if aggressive with the pedal." },
-          { action: "Lower Rear Ride Height slightly", priority: "Aero/Geo", why: "Reduces excessive squat on exit that unloads the front wheels.", warn: "Affects overall aero rake balance." }
-        ]
-      },
-      {
-        symptom: "Unstable Over Kerbs & Bumps",
-        phase: "Braking & Kerbs",
-        fixes: [
-          { action: "Soften Fast Bump & Fast Rebound Dampers", priority: "Dampers", why: "Lets the wheels absorb sharp kerb impacts without launching the chassis.", warn: "Too soft can allow the floor to bottom out." },
-          { action: "Raise Ride Height (+2 to +5 mm)", priority: "Quick Fix", why: "Gives extra suspension travel and prevents splitter/floor strikes.", warn: "Slightly reduces aerodynamic downforce." },
-          { action: "Soften Springs & ARBs", priority: "Suspension", why: "Improves mechanical compliance over rough surfaces.", warn: "Increases body roll." }
-        ]
-      }
-    ];
-
-    let activePhase = "All";
-    const checked = new Set();
-
-    const cardsEl = document.getElementById("cards");
-    const searchEl = document.getElementById("search");
-    const notesEl = document.getElementById("notesList");
-
-    function render() {
-      const q = searchEl.value.toLowerCase().trim();
-      const filtered = DATA.filter(item => {
-        const matchPhase = activePhase === "All" || item.phase === activePhase;
-        const matchText = !q ||
-          item.symptom.toLowerCase().includes(q) ||
-          item.fixes.some(f => f.action.toLowerCase().includes(q) || f.why.toLowerCase().includes(q));
-        return matchPhase && matchText;
-      });
-
-      cardsEl.innerHTML = filtered.map((item, i) => `
-        <div class="card">
-          <div class="card-header">
-            <div class="symptom">${item.symptom}</div>
-            <span class="phase">${item.phase}</span>
-          </div>
-          <ul class="fix-list">
-            ${item.fixes.map((f, j) => {
-              const id = `${item.symptom} -> ${f.action}`;
-              const isChecked = checked.has(id) ? "checked" : "";
-              return `
-                <li class="fix-item">
-                  <div class="fix-top">
-                    <label class="check-label">
-                      <input type="checkbox" data-note="${id.replace(/"/g, '&quot;')}" ${isChecked} />
-                      <span>${f.action}</span>
-                    </label>
-                    <span class="priority">${f.priority}</span>
-                  </div>
-                  <div class="fix-why">${f.why}</div>
-                  <div class="fix-warn">⚠ ${f.warn}</div>
-                </li>
-              `;
-            }).join("")}
-          </ul>
-        </div>
-      `).join("");
-    }
-
-    function renderNotes() {
-      if (checked.size === 0) {
-        notesEl.innerHTML = "<li>Tick any adjustment above to track what you changed.</li>";
-        return;
-      }
-      notesEl.innerHTML = [...checked].map(n => `<li>${n}</li>`).join("");
-    }
-
-    document.getElementById("phaseTabs").addEventListener("click", e => {
-      if (!e.target.classList.contains("tab")) return;
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      e.target.classList.add("active");
-      activePhase = e.target.dataset.phase;
-      render();
-    });
-
-    searchEl.addEventListener("input", render);
-
-    cardsEl.addEventListener("change", e => {
-      if (e.target.type !== "checkbox") return;
-      const note = e.target.dataset.note;
-      if (e.target.checked) checked.add(note);
-      else checked.delete(note);
-      renderNotes();
-    });
-
-    document.getElementById("clearBtn").addEventListener("click", () => {
-      checked.clear();
-      render();
-      renderNotes();
-    });
-
-    document.getElementById("copyBtn").addEventListener("click", () => {
-      if (checked.size === 0) return;
-      navigator.clipboard.writeText([...checked].join("\n"));
-      const btn = document.getElementById("copyBtn");
-      btn.textContent = "Copied!";
-      setTimeout(() => btn.textContent = "Copy Notes", 1500);
-    });
-
-    render();
-  </script>
+function tabs(){
+  $("tabs").innerHTML=PHASES.map(p=>`<button class="tab" data-p="${esc(p)}" aria-pressed="${p===phase}">${p==="All"?"All phases":esc(p)}</button>`).join("");
+}
+function render(){
+  const q=$("q").value.toLowerCase().trim();
+  let shown=0;
+  const html=DATA.map((d,i)=>{
+    if(phase!=="All"&&d.p!==phase)return"";
+    const hit=!q||(d.s+" "+d.p).toLowerCase().includes(q)||d.f.some(f=>f.join(" ").toLowerCase().includes(q));
+    if(!hit)return"";
+    shown++;
+    return `<article class="card"><div class="sym"><h2>${esc(d.s)}</h2><span class="tag">${esc(d.p)}</span></div><ul class="fixes">${
+      d.f.map((f,j)=>{const id=fid(i,j),on=checked.has(id);
+        return `<li class="fix${on?" done":""}"><div class="top2"><label><input type="checkbox" data-id="${id}"${on?" checked":""}><span>${esc(f[0])}</span></label><span class="pri">${esc(f[1])}</span></div><div class="why">${esc(f[2])}</div><div class="warn">⚠ ${esc(f[3])}</div></li>`}).join("")
+    }</ul></article>`;
+  }).join("");
+  $("cards").innerHTML=html||`<div class="empty">No matches for “${esc(q)}”. Try “understeer”, “diff” or “camber”.</div>`;
+  $("count").textContent=shown+" of "+DATA.length+" symptoms";
+}
+function notes(){
+  const list=[...checked].map(id=>{const[i,j]=id.split("-");return DATA[i]&&DATA[i].f[j]?label(i,j):null}).filter(Boolean);
+  $("notes").innerHTML=list.length?list.map(n=>`<li>${esc(n)}</li>`).join(""):"<li>Tick an adjustment above to track what you tried.</li>";
+  $("n").textContent=list.length?"("+list.length+")":"";
+  $("copy").disabled=$("clear").disabled=!list.length;
+  return list;
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;phase=b.dataset.p;tabs();render()});
+$("q").addEventListener("input",render);
+$("cards").addEventListener("change",e=>{
+  if(e.target.type!=="checkbox")return;
+  e.target.checked?checked.add(e.target.dataset.id):checked.delete(e.target.dataset.id);
+  e.target.closest(".fix").classList.toggle("done",e.target.checked);
+  save();notes();
+});
+$("clear").addEventListener("click",()=>{if(!confirm("Clear all tracked changes?"))return;checked.clear();save();render();notes()});
+$("copy").addEventListener("click",async()=>{
+  const text=notes().join("\n"),b=$("copy");
+  try{await navigator.clipboard.writeText(text)}catch(e){
+    const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}
+  b.textContent="Copied!";setTimeout(()=>b.textContent="Copy notes",1500);
+});
+tabs();render();notes();
+</script>
 </body>
 </html>
